@@ -4,15 +4,58 @@
 <meta charset="UTF-8">
 <title>Блок 4: Экстрасенс-режим</title>
 <link rel="stylesheet" href="style.css">
+<!-- ПОДКЛЮЧАЕМ MATHJAX ЛОКАЛЬНО -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    chtml: {
+      fontURL: 'mathjax/es5/output/chtml/fonts/woff-v2' // Путь к вашим шрифтам
+    }
+  };
+</script>
+<script src="mathjax/es5/tex-chtml.js" id="MathJax-script" async></script>
 </head>
 <body>
 <div class="container">
-  <div class="screen active" id="screen-start">
-    <h1>🔮 ЭКСТРАСЕНС-РЕЖИМ</h1>
-    <p class="subtitle">10 секунд! Только интуиция. Не считайте — чувствуйте!</p>
-    <div class="center" style="margin-top:30px;">
-      <button class="btn secondary" onclick="startGame()">🚀 НАЧАТЬ БЛОК</button>
-      <a class="btn secondary" href="index.html?menu=true">← В меню</a>
+  <div class="screen active" id="screen-start" style="position: relative; overflow: hidden;">
+    <!-- Фон из эмодзи -->
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.07; font-size: 12em; display: flex; flex-wrap: wrap; justify-content: space-around; align-items: center; line-height: 1;">
+      <span>🔮</span> <span>⏱️</span> <span>🤯</span> <span>🧠</span> <span>⚡</span> <span>🎲</span>
+    </div>
+
+    <div style="position: relative; z-index: 1;">
+      <h1>🔮 ЭКСТРАСЕНС-РЕЖИМ</h1>
+      <p class="subtitle" style="margin-bottom: 30px;">Только интуиция. Не считайте — чувствуйте!</p>
+      
+      <div style="display: flex; justify-content: center; gap: 40px; margin-bottom: 40px; flex-wrap: wrap;">
+        <div style="text-align: center; width: 120px;">
+          <div style="font-size: 4em; margin-bottom: 10px;">⏱️</div>
+          <div style="font-weight: bold; color: #c000a0; font-size: 0.9em;">10–20 секунд<br>на ответ</div>
+        </div>
+        <div style="text-align: center; width: 140px;">
+          <div style="font-size: 4em; margin-bottom: 10px;">🔮</div>
+          <div style="font-weight: bold; color: #c000a0; font-size: 0.9em;">Только<br>интуиция</div>
+        </div>
+        <div style="text-align: center; width: 120px;">
+          <div style="font-size: 4em; margin-bottom: 10px;">🤯</div>
+          <div style="font-weight: bold; color: #c000a0; font-size: 0.9em;">22 задачи<br>на скорость</div>
+        </div>
+      </div>
+
+      <div style="background: #fdf0fa; border: 2px solid #fce0f5; border-radius: 16px; padding: 20px; max-width: 600px; margin: 0 auto 30px auto; text-align: center; position: relative; z-index: 1;">
+        <p style="font-size: 1.1em; margin-bottom: 10px; color: #a000a0;">
+          <strong>Что нас ждет?</strong>
+        </p>
+        <p style="font-size: 1.05em; color: #5a6a85;">Быстрая разминка, а затем 10 задач, которые невозможно решить в уме. Только интуиция и везение!</p>
+      </div>
+
+      <div class="center">
+        <button class="btn secondary" onclick="startGame()" style="font-size: 1.2em; padding: 16px 40px;">🚀 НАЧАТЬ БЛОК</button>
+        <a class="btn secondary" href="index.html?menu=true">← В меню</a>
+      </div>
     </div>
   </div>
 
@@ -54,6 +97,7 @@
 
 <script>
 window.TASKS = [
+  // ===== РАЗМИНКА (10 СЕКУНД) =====
   {
     blockName: "🔮 Экстрасенс-режим",
     mode: "psychic",
@@ -108,7 +152,6 @@ window.TASKS = [
     correct: 2,
     explain: "S = πr² ≈ 3.14 × 9 ≈ 28.27. Интуиция часто путает с длиной окружности."
   },
-  // --- НОВЫЕ ЗАДАНИЯ ---
   {
     blockName: "🔮 Экстрасенс-режим",
     mode: "psychic",
@@ -122,7 +165,7 @@ window.TASKS = [
     blockName: "🔮 Экстрасенс-режим",
     mode: "psychic",
     title: "Проценты (наоборот)",
-    text: "Если товар подорожал на 50%, то во сколько раз?"
+    text: "Если товар подорожал на 50%, то во сколько раз?",
     answers: ["В 0.5 раза", "В 1.5 раза", "В 2 раза", "В 5 раз"],
     correct: 1,
     explain: "Подорожание на 50% означает, что к 100% добавили ещё 50%. Итого — в 1.5 раза."
@@ -152,7 +195,7 @@ window.TASKS = [
     text: "У квадрата отрезали один угол. Сколько углов осталось?",
     answers: ["3", "4", "5", "6"],
     correct: 2,
-    explain: "Было 4 угла. Один отрезали, но вместо него появилось два новых. Стало 5 углов. Классическая ловушка на внимательность."
+    explain: "Было 4 угла. Один отрезали, но вместо него появилось два новых. Стало 5 углов."
   },
   {
     blockName: "🔮 Экстрасенс-режим",
@@ -161,7 +204,109 @@ window.TASKS = [
     text: "Сколько месяцев в году имеют 28 дней?",
     answers: ["1 месяц", "2 месяца", "6 месяцев", "Все 12 месяцев"],
     correct: 3,
-    explain: "В каждом месяце есть 28-е число. Так что 28 дней есть в каждом из 12 месяцев. Вопрос на внимательность."
+    explain: "В каждом месяце есть 28-е число. Так что 28 дней есть в каждом из 12 месяцев."
+  },
+  
+  // ===== ФИНАЛЬНЫЕ ЗАДАЧИ С ФОРМУЛАМИ (20 СЕКУНД) =====
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Стереометрия",
+    text: "Угадайте объем шара радиуса $R=3$, если формула: $$V = \\frac{4}{3}\\pi R^3$$. Ответ округлите до целого.",
+    time: 20,
+    answers: ["36", "113", "108", "27"],
+    correct: 1,
+    explain: "V = (4/3) * 3.14 * 27 ≈ 113. В уме это посчитать невозможно, только угадать."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Предел",
+    text: "Угадайте предел: $$\\lim_{x \\to 0} \\frac{\\sin(5x)}{2x}$$",
+    time: 20,
+    answers: ["0", "1", "2.5", "5"],
+    correct: 2,
+    explain: "По первому замечательному пределу: 5/2 = 2.5. Первокурсники этого еще не знают."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Интеграл",
+    text: "Угадайте значение: $$\\int_{0}^{2} x^3 \\, dx$$",
+    time: 20,
+    answers: ["4", "8", "16", "2"],
+    correct: 0,
+    explain: "Интеграл x^3 = x^4/4. Подставляем 2: 16/4 = 4. Но пока они не прошли интегралы, это чистая угадайка."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Теорема косинусов",
+    text: "В треугольнике две стороны 5 и 7, угол между ними $60^\\circ$. Угадайте третью сторону: $$c^2 = a^2 + b^2 - 2ab\\cos(60^\\circ)$$",
+    time: 20,
+    answers: ["4", "6", "8", "√39"],
+    correct: 3,
+    explain: "c² = 25 + 49 - 2*5*7*0.5 = 74 - 35 = 39. c = √39. Без калькулятора сложно."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Логарифм",
+    text: "Угадайте: $$\\log_{2} (2^{10}) + \\log_{3} (3^{5})$$",
+    time: 20,
+    answers: ["15", "50", "2", "32"],
+    correct: 0,
+    explain: "Свойства логарифмов: log2(2^10) = 10, log3(3^5) = 5. Сумма = 15."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Производная",
+    text: "Угадайте производную функции: $$f(x) = x^3 + 5x^2 - 7x + 9$$",
+    time: 20,
+    answers: ["3x^2 + 10x - 7", "3x + 10 - 7", "x^2 + 5x - 7", "3x^3 + 10x^2 - 7x"],
+    correct: 0,
+    explain: "Правило дифференцирования: f'(x) = 3x^2 + 10x - 7."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Комбинаторика",
+    text: "Угадайте: $$C_{10}^{2} = \\frac{10!}{2!(10-2)!}$$",
+    time: 20,
+    answers: ["20", "45", "90", "100"],
+    correct: 1,
+    explain: "Сочетания: 10 * 9 / 2 = 45."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Матрица",
+    text: "Угадайте определитель матрицы: $$\\begin{vmatrix} 3 & 4 \\\\ 2 & 5 \\end{vmatrix}$$",
+    time: 20,
+    answers: ["7", "15", "23", "8"],
+    correct: 0,
+    explain: "Определитель 2х2: ad - bc = 3*5 - 4*2 = 15 - 8 = 7."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Ряд",
+    text: "Угадайте сумму бесконечной геометрической прогрессии: $$S = 1 + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\dots$$",
+    time: 20,
+    answers: ["1.5", "2", "1", "Бесконечность"],
+    correct: 1,
+    explain: "Формула S = b1 / (1 - q) = 1 / (1 - 1/2) = 2. Интуиция часто подводит."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Факториал",
+    text: "Угадайте: $$\\frac{10!}{8!}$$",
+    time: 20,
+    answers: ["90", "20", "80", "10"],
+    correct: 0,
+    explain: "10! / 8! = 9 * 10 = 90."
   }
 ];
 </script>

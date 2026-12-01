@@ -7,12 +7,42 @@
 </head>
 <body>
 <div class="container">
-  <div class="screen active" id="screen-start">
-    <h1>👁️ ОБМАН ЗРЕНИЯ</h1>
-    <p class="subtitle">Глаза говорят одно — математика говорит другое</p>
-    <div class="center" style="margin-top:30px;">
-      <button class="btn" onclick="startGame()">🚀 НАЧАТЬ БЛОК</button>
-      <a class="btn secondary" href="index.html">← В меню</a>
+  <div class="screen active" id="screen-start" style="position: relative; overflow: hidden;">
+    <!-- Фон из эмодзи -->
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.07; font-size: 12em; display: flex; flex-wrap: wrap; justify-content: space-around; align-items: center; line-height: 1;">
+      <span>👁️</span> <span>🧠</span> <span>🎨</span> <span>🌀</span> <span>🤔</span> <span>🎭</span>
+    </div>
+
+    <div style="position: relative; z-index: 1;">
+      <h1>👁️ ОБМАН ЗРЕНИЯ</h1>
+      <p class="subtitle" style="margin-bottom: 30px;">Глаза говорят одно — математика говорит другое</p>
+      
+      <div style="display: flex; justify-content: center; gap: 40px; margin-bottom: 40px; flex-wrap: wrap;">
+        <div style="text-align: center; width: 120px;">
+          <div style="font-size: 4em; margin-bottom: 10px;">👁️</div>
+          <div style="font-weight: bold; color: #0077ff; font-size: 0.9em;">Оптические<br>иллюзии</div>
+        </div>
+        <div style="text-align: center; width: 140px;">
+          <div style="font-size: 4em; margin-bottom: 10px;">🧠</div>
+          <div style="font-weight: bold; color: #0077ff; font-size: 0.9em;">Логика<br>и мозг</div>
+        </div>
+        <div style="text-align: center; width: 120px;">
+          <div style="font-size: 4em; margin-bottom: 10px;">🎨</div>
+          <div style="font-weight: bold; color: #0077ff; font-size: 0.9em;">Восприятие<br>цвета</div>
+        </div>
+      </div>
+
+      <div style="background: #f8fafd; border: 2px solid #d0dcf0; border-radius: 16px; padding: 20px; max-width: 600px; margin: 0 auto 30px auto; text-align: center; position: relative; z-index: 1;">
+        <p style="font-size: 1.1em; margin-bottom: 10px; color: #1a1a2e;">
+          <strong>Что нас ждет?</strong>
+        </p>
+        <p style="font-size: 1.05em; color: #5a6a85;">5 заданий на внимательность. Сможете ли вы не попасться в ловушку своего же мозга?</p>
+      </div>
+
+      <div class="center">
+        <button class="btn" onclick="startGame()" style="font-size: 1.2em; padding: 16px 40px;">🚀 НАЧАТЬ БЛОК</button>
+        <a class="btn secondary" href="index.html?menu=true">← В меню</a>
+      </div>
     </div>
   </div>
 
@@ -50,21 +80,11 @@
       <button class="btn secondary" onclick="showScreen('screen-game')">↩️ Назад</button>
     </div>
   </div>
-
-  <div class="screen" id="screen-final">
-    <h1>🏁 БЛОК ЗАВЕРШЁН!</h1>
-    <div class="winner" id="winnerText"></div>
-    <div class="score-board" id="finalScores"></div>
-    <div class="center mt-auto" style="margin-top:24px;">
-      <a class="btn" href="index.html">← В меню блоков</a>
-    </div>
-  </div>
 </div>
 
 <script>
-// ===== ПРАВЬТЕ ТОЛЬКО ЭТОТ МАССИВ =====
-// ВАЖНО: в src="..." впишите ТОЧНЫЕ названия файлов, которые у вас на компьютере.
-// Например: src="image.png" или src="scale_1200.jpg"
+// ВАЖНО: картинки ищутся в корневой папке. 
+// Замените названия файлов на свои, если картинки называются иначе!
 window.TASKS = [
   {
     blockName: "👁️ Обман зрения",
@@ -72,35 +92,35 @@ window.TASKS = [
     title: "Иллюзия Мюллера-Лайера",
     text: "Прямые А и Б одинаковой длины или нет?",
     visual: `<div style="text-align:center; padding:10px;">
-      <img src="прямые.png" alt="Прямые А и Б" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
+      <img src="1_lines.png" alt="Прямые А и Б" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
     </div>`,
     answers: ["А длиннее", "Б длиннее", "Они равны"],
     correct: 2,
-    explain: "Оба отрезка абсолютно равны. Мозг «удлиняет» отрезок со сходящимися стрелками и «укорачивает» с расходящимися. Это классическая иллюзия Мюллера-Лайера."
+    explain: "Оба отрезка абсолютно равны. Мозг «удлиняет» отрезок со сходящимися стрелками и «укорачивает» с расходящимися."
   },
   {
     blockName: "👁️ Обман зрения",
     mode: "logic",
     title: "Сколько брусков?",
-    text: "Посмотрите на картинку. Сколько здесь деревянных брусков?",
+    text: "Сколько здесь реально изображено брусков?",
     visual: `<div style="text-align:center; padding:10px;">
-      <img src="палочки.webp" alt="Бруски" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
+      <img src="2_blocks.png" alt="Бруски" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
     </div>`,
     answers: ["3 бруска", "4 бруска", "Ни одного"],
-    correct: 2, // Правильный ответ — Ни одного
-    explain: "Правильный ответ — ни одного! Это плоский 2D-рисунок линий. Настоящих объемных брусков здесь нет — ваш мозг достраивает 3D-картинку, но она невозможна. Отличный пример того, как легко обмануть зрение."
+    correct: 2,
+    explain: "Правильный ответ — ни одного! Это плоский 2D-рисунок. Ваш мозг достраивает 3D-картинку, но она невозможна."
   },
   {
     blockName: "👁️ Обман зрения",
     mode: "logic",
     title: "Параллельные линии",
-    text: "Посмотрите на горизонтальные линии, разделяющие ряды кирпичей. Они прямые и параллельные?",
+    text: "Горизонтальные линии на картинке прямые или изогнутые?",
     visual: `<div style="text-align:center; padding:10px;">
-      <img src="кривые линии.jpg" alt="Параллельные линии" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
+      <img src="3_parallel.png" alt="Линии" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
     </div>`,
-    answers: ["Да, они прямые и параллельные", "Нет, они изогнутые", "Только первая и последняя прямые"],
+    answers: ["Да, они прямые", "Нет, они изогнутые", "Только первая и последняя"],
     correct: 0,
-    explain: "Все горизонтальные линии строго прямые и параллельные. Это иллюзия «Кафе-стена». Чередование черно-белых кирпичей создаёт ощущение клина, и мозг ошибочно воспринимает прямые линии как наклонные."
+    explain: "Все линии строго прямые и параллельные. Это иллюзия «Кафе-стена». Чередование черно-белых блоков создаёт ощущение клина."
   },
   {
     blockName: "👁️ Обман зрения",
@@ -108,23 +128,23 @@ window.TASKS = [
     title: "Какой круг больше?",
     text: "Какой центральный круг больше по размеру?",
     visual: `<div style="text-align:center; padding:10px;">
-      <img src="круг в центре.jpg" alt="Круги" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
+      <img src="4_circles.png" alt="Круги" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
     </div>`,
     answers: ["Левый больше", "Правый больше", "Они одинаковые"],
     correct: 2,
-    explain: "Оба центральных круга абсолютно одинакового размера. Это иллюзия Эббингауза: круг, окружённый большими объектами, кажется меньше, а окружённый маленькими — больше."
+    explain: "Оба центральных круга абсолютно одинаковые. Это иллюзия Эббингауза: круг, окружённый большими объектами, кажется меньше."
   },
   {
     blockName: "👁️ Обман зрения",
     mode: "logic",
-    title: "В какую сторону крутится шар?",
-    text: "Посмотрите на изображение. В какую сторону крутится шар?",
+    title: "Иллюзия Пикандо",
+    text: "Горизонтальные и вертикальные линии внутри круга — они прямые?",
     visual: `<div style="text-align:center; padding:10px;">
-      <img src="крутящийся шар.jpg" alt="Вращающийся шар" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
+      <img src="5_spinning.png" alt="Иллюзия" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
     </div>`,
-    answers: ["По часовой стрелке", "Против часовой стрелки", "Картинка статична"],
-    correct: 2,
-    explain: "Это статичная картинка! Если вам кажется, что шар крутится — это оптическая иллюзия (эффект периферийного дрейфа). Мозг достраивает движение там, где его нет."
+    answers: ["Да, они прямые", "Нет, они изогнутые", "Невозможно определить"],
+    correct: 0,
+    explain: "Все линии строго прямые. Это иллюзия Пикандо. Контраст между горизонтальными полосами снаружи и вертикальными внутри создаёт ощущение искажения."
   }
 ];
 </script>

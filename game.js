@@ -3,23 +3,25 @@ let timeLeft = 60;
 let timerInterval = null;
 let answered = false;
 let scores = JSON.parse(localStorage.getItem('mathGameScores')) || [0, 0, 0];
-let teamNames = JSON.parse(localStorage.getItem('mathGameTeamNames')) || ["Электрики", "Сварщики", "Логисты"];
+let teamNames = JSON.parse(localStorage.getItem('mathGameTeamNames')) || ["Электрики", "Сварочное производство", "Логисты"];
 
 const teamProfessions = ["⚡ Электрики", "🔥 Сварочное производство", "📦 Логисты"];
 
 function startGame() {
   currentTask = 0;
-  updateTeamNamesOnBoard(); // Обновляем имена при старте
+  updateTeamNamesOnBoard();
   showScreen('screen-game');
   updateScores();
   loadTask();
 }
 
 function updateTeamNamesOnBoard() {
-  // Обновляем HTML-элементы с именами команд
-  document.querySelectorAll('.team-name')[0].textContent = teamNames[0];
-  document.querySelectorAll('.team-name')[1].textContent = teamNames[1];
-  document.querySelectorAll('.team-name')[2].textContent = teamNames[2];
+  const nameElements = document.querySelectorAll('.team-name');
+  if(nameElements.length >= 3) {
+    nameElements[0].textContent = teamNames[0];
+    nameElements[1].textContent = teamNames[1];
+    nameElements[2].textContent = teamNames[2];
+  }
 }
 
 function showScreen(id) {
@@ -37,17 +39,28 @@ function loadTask() {
   document.getElementById('progress').style.width = (currentTask / tasks.length * 100) + '%';
 
   const badge = document.getElementById('modeBadge');
-  if (t.mode === 'psychic') {
+  const taskBox = document.getElementById('taskBox');
+  
+  taskBox.classList.remove('psychic-mode', 'boss-mode');
+  
+  if (t.time === 20) {
+    badge.innerHTML = '<span class="mode-badge boss">🔥 ФИНАЛЬНЫЙ БОСС · 20 СЕКУНД</span>';
+    taskBox.classList.add('boss-mode');
+  } else if (t.mode === 'psychic') {
     badge.innerHTML = '<span class="mode-badge psychic">🔮 ЭКСТРАСЕНС-РЕЖИМ · 10 СЕКУНД</span>';
-    document.getElementById('taskBox').classList.add('psychic-mode');
+    taskBox.classList.add('psychic-mode');
   } else {
     badge.innerHTML = '<span class="mode-badge logic">🧠 ЛОГИЧЕСКИЙ РАУНД · 60 СЕКУНД</span>';
-    document.getElementById('taskBox').classList.remove('psychic-mode');
   }
 
   document.getElementById('taskTitle').textContent = t.blockName || 'Задание';
   document.getElementById('taskText').textContent = t.title + '. ' + t.text;
   document.getElementById('visualArea').innerHTML = t.visual || '';
+
+  // ПОДКЛЮЧАЕМ MATHJAX ДЛЯ ФОРМУЛ
+  if (window.MathJax && window.MathJax.typesetPromise) {
+      MathJax.typesetPromise([document.getElementById('taskText')]);
+  }
 
   const exp = document.getElementById('explainBox');
   exp.classList.remove('show');
@@ -59,11 +72,14 @@ function loadTask() {
     const btn = document.createElement('button');
     btn.className = 'btn answer' + (t.mode === 'psychic' ? ' psychic' : '');
     btn.textContent = String.fromCharCode(65 + i) + ') ' + a;
+    
+    // ВОЗВРАЩАЕМ КЛИК ДЛЯ ВЫБОРА ОТВЕТА
     btn.onclick = () => checkAnswer(i);
+    
     ansBox.appendChild(btn);
   });
 
-  timeLeft = t.mode === 'psychic' ? 10 : 60;
+  timeLeft = t.time || (t.mode === 'psychic' ? 10 : 60);
   updateTimer();
   clearInterval(timerInterval);
   timerInterval = setInterval(() => {
@@ -83,16 +99,32 @@ function updateTimer() {
   const el = document.getElementById('timer');
   el.textContent = timeLeft;
   const t = window.TASKS[currentTask];
-  el.classList.toggle('warning', timeLeft <= (t.mode === 'psychic' ? 3 : 10));
+  const warnTime = t.mode === 'psychic' ? (t.time ? 5 : 3) : 10;
+  el.classList.toggle('warning', timeLeft <= warnTime);
 }
 
 function checkAnswer(idx) {
-  if (answered) return;
+  if (answered) return; 
   answered = true;
-  clearInterval(timerInterval);
-  revealAnswer(idx);
+  clearInterval(timerInterval); // Останавливаем таймер
+  
+  const t = window.TASKS[currentTask];
+  const buttons = document.querySelectorAll('#answersArea .btn.answer');
+  
+  buttons.forEach((btn, i) => {
+    btn.disabled = true; // Блокируем
+    if (i === t.correct) {
+      btn.classList.add('correct'); // Правильный зеленый
+    } else if (i === idx) {
+      btn.classList.add('wrong'); // Нажатый неправильный красный
+    }
+  });
+
+  document.getElementById('explainBox').classList.add('show');
+  document.getElementById('scoreBtn').style.display = 'inline-block';
 }
 
+// Эта функция срабатывает, если время вышло, а никто не ответил
 function revealAnswer(selectedIdx) {
   answered = true;
   clearInterval(timerInterval);
@@ -101,11 +133,9 @@ function revealAnswer(selectedIdx) {
   buttons.forEach((btn, i) => {
     btn.disabled = true;
     if (i === t.correct) btn.classList.add('correct');
-    else if (i === selectedIdx) btn.classList.add('wrong');
   });
   document.getElementById('explainBox').classList.add('show');
   document.getElementById('scoreBtn').style.display = 'inline-block';
-  document.getElementById('nextBtn').style.display = 'inline-block';
 }
 
 function showScoreAssign() { 
@@ -114,7 +144,6 @@ function showScoreAssign() {
   const buttons = document.querySelectorAll('#screen-score .btn.answer');
   
   buttons.forEach((btn, i) => {
-    // Если это профессиональный блок
     if (t.blockName && (t.blockName.startsWith("⚡") || t.blockName.startsWith("🔥") || t.blockName.startsWith("📦"))) {
       if (t.blockName.startsWith(teamProfessions[i])) {
         btn.innerHTML = `${teamNames[i]} <small style="display:block; color:#22a745; font-weight:bold; font-size:0.8em;">(Своя задача: +2 балла)</small>`;
@@ -144,7 +173,9 @@ function assignPoint(teamIdx) {
   alert(`${teamNames[teamIdx]} получает ${points} балл(а)!`);
 
   showScreen('screen-game');
-  nextTask();
+  
+  document.getElementById('nextBtn').style.display = 'inline-block';
+  document.getElementById('scoreBtn').style.display = 'none';
 }
 
 function updateScores() {
@@ -167,9 +198,18 @@ function endBlock() {
 }
 
 document.addEventListener('keydown', (e) => {
+  // Присуждение балла (1, 2, 3)
   if (document.getElementById('screen-score')?.classList.contains('active')) {
     if (e.key === '1') assignPoint(0);
     if (e.key === '2') assignPoint(1);
     if (e.key === '3') assignPoint(2);
+  }
+  
+  // Выбор ответа клавишами A, B, C, D
+  if (document.getElementById('screen-game')?.classList.contains('active') && !answered) {
+    if (e.key.toLowerCase() === 'a' || e.key.toLowerCase() === 'ф') checkAnswer(0);
+    if (e.key.toLowerCase() === 'b' || e.key.toLowerCase() === 'и') checkAnswer(1);
+    if (e.key.toLowerCase() === 'c' || e.key.toLowerCase() === 'с') checkAnswer(2);
+    if (e.key.toLowerCase() === 'd' || e.key.toLowerCase() === 'в') checkAnswer(3);
   }
 });

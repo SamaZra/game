@@ -32,13 +32,23 @@
 <!-- ЭКРАН ИНСТРУКЦИИ -->
 <div class="screen" id="screen-rules">
   <h1>📋 КАК ИГРАТЬ</h1>
+  
+  <div style="background: #fdf0fa; border-left: 5px solid #c000a0; padding: 15px 20px; border-radius: 10px; margin: 0 auto 20px auto; max-width: 720px; text-align: center;">
+    <p style="color: #a000a0; font-weight: bold; font-size: 1.1em; margin-bottom: 5px;">
+      🔮 ЧТО СИЛЬНЕЕ: ХОЛОДНАЯ ЛОГИКА ИЛИ ЧИСТАЯ ИНТУИЦИЯ?
+    </p>
+    <p style="color: #5a6a85; font-size: 0.95em;">
+      Мы проведём вас через 4 испытания. В одних придётся считать и рассуждать, в других — довериться чуйке, когда времени на раздумья нет. Битва начинается!
+    </p>
+  </div>
+
   <ul class="rules-list">
-    <li><b>Команды.</b> Группа делится на 3 команды. Каждая команда выбирает капитана.</li>
-    <li><b>Очерёдность.</b> Первой отвечает команда, первой поднявшая руку или табличку.</li>
-    <li><b>Ответ.</b> Преподаватель зачитывает вопрос, команды обсуждают.</li>
+    <li><b>Команды.</b> Участвуют 3 команды. Каждая выбирает капитана.</li>
+    <li><b>Очерёдность.</b> Первой отвечает команда, первой поднявшая табличку с номером (или названием). Капитан команды поднимает табличку — преподаватель видит, кто был первым.</li>
+    <li><b>Ответ.</b> Преподаватель зачитывает вопрос, команды обсуждают. Отвечает капитан или любой игрок по решению команды.</li>
     <li><b>Баллы.</b> Один правильный ответ = 1 балл. <b>В профессиональном блоке:</b> своя задача = 2 балла, перехват чужой = 1 балл.</li>
     <li><b>Время.</b> Логика — <b>60 сек</b>. <span class="psy">Экстрасенс-режим</span> — <b>10 сек</b>.</li>
-    <li><b>Победа.</b> Выигрывает команда с наибольшим количеством баллов.</li>
+    <li><b>Победа.</b> Выигрывает команда, набравшая больше всех баллов по итогам всех блоков.</li>
   </ul>
   <div class="center" style="margin-top:30px;">
     <button class="btn" onclick="showRules()">🚀 НАЧАТЬ ИГРУ</button>
@@ -54,7 +64,7 @@
     <h3 style="text-align:center; margin-bottom:15px; color:#0077ff;">Введите названия команд:</h3>
     <div class="center">
       <input type="text" id="team1-name" class="team-input" placeholder="Команда 1 (Электрики)" value="Электрики">
-      <input type="text" id="team2-name" class="team-input" placeholder="Команда 2 (Сварщики)" value="Сварщики">
+      <input type="text" id="team2-name" class="team-input" placeholder="Команда 2 (Сварочное производство)" value="Сварочное производство">
       <input type="text" id="team3-name" class="team-input" placeholder="Команда 3 (Логисты)" value="Логисты">
       <button class="btn" onclick="saveTeamNames()" style="margin-top:10px;">💾 Сохранить названия</button>
     </div>
@@ -81,7 +91,7 @@
 
   if (isMenuMode || gameStarted) {
     document.getElementById('menu-container').style.display = 'block';
-    loadTeamNames(); // Загружаем названия при входе
+    loadTeamNames();
   } else {
     document.getElementById('splash').style.display = 'flex';
   }
@@ -96,7 +106,6 @@
         document.getElementById('screen-rules').classList.add('active');
       }, 900);
     } else {
-      // Если нажали из правил
       localStorage.setItem('mathGameStarted', 'true');
       if (!localStorage.getItem('mathGameScores')) {
         localStorage.setItem('mathGameScores', JSON.stringify([0, 0, 0]));
@@ -108,16 +117,14 @@
     }
   }
 
-  // Функция загрузки названий
   function loadTeamNames() {
-    const names = JSON.parse(localStorage.getItem('mathGameTeamNames')) || ["Электрики", "Сварщики", "Логисты"];
+    const names = JSON.parse(localStorage.getItem('mathGameTeamNames')) || ["Электрики", "Сварочное производство", "Логисты"];
     document.getElementById('team1-name').value = names[0];
     document.getElementById('team2-name').value = names[1];
     document.getElementById('team3-name').value = names[2];
     updateBlockSubtitles(names);
   }
 
-  // Функция сохранения названий
   function saveTeamNames() {
     const n1 = document.getElementById('team1-name').value || "Команда 1";
     const n2 = document.getElementById('team2-name').value || "Команда 2";
@@ -128,7 +135,6 @@
     alert("Названия команд сохранены!");
   }
 
-  // Обновление подписей в меню
   function updateBlockSubtitles(names) {
     document.getElementById('blocks-subtitle').innerHTML = `Выберите блок для запуска<br><small style="color:#888;">Играют: ${names[0]} • ${names[1]} • ${names[2]}</small>`;
   }
