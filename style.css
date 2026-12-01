@@ -1,0 +1,145 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #e8f0fe 0%, #f0f4f8 50%, #fce8f3 100%);
+  color: #1a1a2e;
+  min-height: 100vh;
+  display: flex; justify-content: center; align-items: center;
+  padding: 20px;
+}
+.container {
+  width: 100%; max-width: 1100px;
+  background: #ffffff; border-radius: 24px;
+  padding: 30px 40px;
+  box-shadow: 0 10px 40px rgba(30,50,100,0.15);
+  border: 2px solid #d0dcf0;
+  min-height: 620px;
+  display: flex; flex-direction: column;
+}
+h1 { font-size: 2.1em; margin-bottom: 8px; text-align: center;
+     background: linear-gradient(90deg,#0077ff,#c000a0);
+     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+     font-weight: 800; }
+h2 { font-size: 1.6em; margin-bottom: 16px; color: #0077ff; font-weight: 700; text-align: center; }
+.subtitle { text-align: center; color: #5a6a85; margin-bottom: 24px; font-size: 1.05em; }
+
+.screen { display: none; flex: 1; flex-direction: column; }
+.screen.active { display: flex; }
+
+.btn {
+  background: linear-gradient(90deg,#0077ff,#00b4d8);
+  color: #fff; border: none; padding: 14px 30px;
+  border-radius: 12px; font-size: 1.05em; font-weight: bold;
+  cursor: pointer; transition: all 0.25s; margin: 6px;
+  box-shadow: 0 4px 12px rgba(0,119,255,0.3);
+  text-decoration: none; display: inline-block; text-align: center;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,119,255,0.45); }
+.btn.secondary { background: linear-gradient(90deg,#c000a0,#7b2ff7);
+                 box-shadow: 0 4px 12px rgba(192,0,160,0.3); }
+.btn.secondary:hover { box-shadow: 0 6px 18px rgba(192,0,160,0.45); }
+
+.btn.answer {
+  background: #f8fafd; border: 2px solid #b8cce8;
+  color: #1a1a2e; padding: 16px; font-size: 1.1em; width: 100%;
+  margin: 7px 0; text-align: left; font-weight: 600;
+}
+.btn.answer:hover { background: #e8f0fe; border-color: #0077ff; }
+.btn.answer.correct { background: #d4f5dd; border-color: #22a745; color: #14682c; }
+.btn.answer.wrong { background: #fde0e0; border-color: #e03e3e; color: #a02020; }
+.btn.answer:disabled { cursor: not-allowed; }
+.btn.answer.psychic { border-color: #c000a0; background: #fdf0fa; }
+.btn.answer.psychic:hover { background: #fce0f5; border-color: #7b2ff7; }
+
+.timer { font-size: 2.6em; font-weight: bold; text-align: center;
+         color: #0077ff; margin: 6px 0; }
+.timer.warning { color: #e03e3e; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+
+.progress-bar { width: 100%; height: 10px; background: #e0e8f5;
+                border-radius: 5px; overflow: hidden; margin-bottom: 16px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg,#0077ff,#c000a0);
+                 width: 0%; transition: width 0.5s; }
+
+.task-box { background: #f8fafd; border-radius: 16px; padding: 24px;
+            margin: 12px 0; border-left: 6px solid #0077ff; }
+.task-box.psychic-mode { border-left-color: #c000a0;
+                         background: linear-gradient(135deg, #fdf0fa 0%, #f8fafd 100%); }
+
+/* ===== ИЗМЕНЕНИЯ В ОФОРМЛЕНИИ ЗАДАНИЙ ===== */
+.task-title { 
+  color: #888; 
+  font-size: 0.95em; 
+  margin-bottom: 8px; 
+  font-weight: 600; 
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.task-text { 
+  font-size: 1.6em; 
+  line-height: 1.4; 
+  color: #1a1a2e; 
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.explain-box {
+  display: none;
+  margin-top: 14px; padding: 16px 20px;
+  background: #fffbe6; border-left: 5px solid #ffb300;
+  border-radius: 10px; font-size: 1.02em; line-height: 1.55; color: #5a4a00;
+}
+.explain-box.show { display: block; animation: fadeIn 0.4s; }
+.explain-box b { color: #a06000; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; } }
+
+.mode-badge { display: inline-block; padding: 4px 12px; border-radius: 20px;
+              font-size: 0.75em; font-weight: bold; margin-bottom: 12px;
+              text-transform: uppercase; letter-spacing: 0.5px; }
+.mode-badge.logic { background: #e0e8f5; color: #5a6a85; border: 1px solid #b8cce8; }
+.mode-badge.psychic { background: #fdf0fa; color: #c000a0; border: 1px solid #fce0f5; }
+
+.score-board { display: flex; justify-content: center; gap: 16px; margin: 12px 0;
+               flex-wrap: wrap; }
+.team { background: #f8fafd; padding: 14px 24px;
+        border-radius: 14px; text-align: center; min-width: 130px;
+        border: 2px solid #d0dcf0; }
+.team-name { font-size: 0.95em; color: #0077ff; margin-bottom: 6px; font-weight: 600; }
+.team-score { font-size: 2.1em; font-weight: 800; color: #1a1a2e; }
+
+.answers { display: flex; flex-direction: column; margin: 10px 0; }
+
+.winner { font-size: 2.6em; text-align: center; font-weight: 800;
+          background: linear-gradient(90deg,#ff8c00,#c000a0);
+          -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+          margin: 26px 0; }
+
+.hint { color: #5a6a85; font-style: italic; margin-top: 8px; font-size: 0.92em; }
+.center { text-align: center; }
+.mt-auto { margin-top: auto; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+#splash {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  color: #fff; cursor: pointer;
+  transition: opacity 0.9s ease, visibility 0.9s;
+}
+#splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+#splash .splash-title {
+  font-size: clamp(2.5em, 8vw, 5.5em);
+  font-weight: 800; text-align: center;
+  background: linear-gradient(90deg,#00d4ff,#ff00e0);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: glow 2.5s infinite alternate;
+  padding: 0 20px;
+  line-height: 1.15;
+}
+#splash .splash-sub {
+  color: #9ab; margin-top: 20px;
+  font-size: clamp(1em, 2.2vw, 1.5em);
+  text-align: center;
+}
+@keyframes glow { from { filter: drop-shadow(0 0 8px rgba(0,212,255,0.3)); }
+                  to { filter: drop-shadow(0 0 24px rgba(255,0,224,0.7)); } }

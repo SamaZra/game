@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Математика в темноте — главное меню</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #screen-rules { display: none; flex: 1; flex-direction: column; }
+  #screen-rules.active { display: flex; }
+  .rules-list { max-width: 720px; margin: 0 auto; text-align: left; font-size: 1.08em; line-height: 1.7; color: #1a1a2e; }
+  .rules-list li { margin-bottom: 14px; padding-left: 6px; }
+  .rules-list b { color: #0077ff; }
+  .rules-list .psy { color: #c000a0; }
+  
+  /* Стили для ввода названий */
+  .team-input {
+    padding: 12px; border: 2px solid #b8cce8; border-radius: 10px;
+    font-size: 1.1em; width: 100%; max-width: 400px; margin-bottom: 12px;
+    text-align: center;
+  }
+  .team-input:focus { outline: none; border-color: #0077ff; }
+</style>
+</head>
+<body>
+
+<div id="splash" onclick="showRules()" style="display: none;">
+  <div class="splash-title">🧠 МАТЕМАТИКА В ТЕМНОТЕ</div>
+  <div class="splash-sub">Битва экстрасенсов и логиков<br>1 курс СПО · 45 минут</div>
+</div>
+
+<!-- ЭКРАН ИНСТРУКЦИИ -->
+<div class="screen" id="screen-rules">
+  <h1>📋 КАК ИГРАТЬ</h1>
+  <ul class="rules-list">
+    <li><b>Команды.</b> Группа делится на 3 команды. Каждая команда выбирает капитана.</li>
+    <li><b>Очерёдность.</b> Первой отвечает команда, первой поднявшая руку или табличку.</li>
+    <li><b>Ответ.</b> Преподаватель зачитывает вопрос, команды обсуждают.</li>
+    <li><b>Баллы.</b> Один правильный ответ = 1 балл. <b>В профессиональном блоке:</b> своя задача = 2 балла, перехват чужой = 1 балл.</li>
+    <li><b>Время.</b> Логика — <b>60 сек</b>. <span class="psy">Экстрасенс-режим</span> — <b>10 сек</b>.</li>
+    <li><b>Победа.</b> Выигрывает команда с наибольшим количеством баллов.</li>
+  </ul>
+  <div class="center" style="margin-top:30px;">
+    <button class="btn" onclick="showRules()">🚀 НАЧАТЬ ИГРУ</button>
+  </div>
+</div>
+
+<!-- ГЛАВНОЕ МЕНЮ (с вводом названий) -->
+<div class="container" id="menu-container" style="display:none;">
+  <h1>🧠 МАТЕМАТИКА В ТЕМНОТЕ</h1>
+  
+  <!-- Форма ввода названий команд -->
+  <div id="team-setup" style="margin-bottom: 20px; background: #f8fafd; padding: 20px; border-radius: 16px; border: 2px solid #d0dcf0;">
+    <h3 style="text-align:center; margin-bottom:15px; color:#0077ff;">Введите названия команд:</h3>
+    <div class="center">
+      <input type="text" id="team1-name" class="team-input" placeholder="Команда 1 (Электрики)" value="Электрики">
+      <input type="text" id="team2-name" class="team-input" placeholder="Команда 2 (Сварщики)" value="Сварщики">
+      <input type="text" id="team3-name" class="team-input" placeholder="Команда 3 (Логисты)" value="Логисты">
+      <button class="btn" onclick="saveTeamNames()" style="margin-top:10px;">💾 Сохранить названия</button>
+    </div>
+  </div>
+
+  <p class="subtitle" id="blocks-subtitle">Выберите блок для запуска</p>
+  <div class="row" style="flex-direction:column; gap:16px; margin-top:10px;">
+    <a class="btn block-btn" href="block1_blind.html">👁️ Блок 1: Обман зрения</a>
+    <a class="btn block-btn" href="block2_life.html">💼 Блок 2: Жизненные задачи</a>
+    <a class="btn block-btn" href="block3_pro.html">⚙️ Блок 3: Профессиональный код</a>
+    <a class="btn secondary block-btn" href="block4_psychic.html">🔮 Блок 4: Экстрасенс-режим</a>
+  </div>
+  
+  <div class="row" style="margin-top: 30px; border-top: 1px solid #d0dcf0; padding-top: 20px;">
+    <button class="btn" style="background: #ff8c00;" onclick="showFinalWinner()">🏆 Показать итоги игры</button>
+    <button class="btn" style="background: #e03e3e;" onclick="resetGame()">🔄 Сбросить очки</button>
+  </div>
+</div>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const isMenuMode = urlParams.get('menu') === 'true';
+  const gameStarted = localStorage.getItem('mathGameStarted');
+
+  if (isMenuMode || gameStarted) {
+    document.getElementById('menu-container').style.display = 'block';
+    loadTeamNames(); // Загружаем названия при входе
+  } else {
+    document.getElementById('splash').style.display = 'flex';
+  }
+
+  function showRules() {
+    const splash = document.getElementById('splash');
+    if(splash.style.display !== 'none') {
+      splash.classList.add('hide');
+      setTimeout(() => {
+        splash.style.display = 'none';
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('screen-rules').classList.add('active');
+      }, 900);
+    } else {
+      // Если нажали из правил
+      localStorage.setItem('mathGameStarted', 'true');
+      if (!localStorage.getItem('mathGameScores')) {
+        localStorage.setItem('mathGameScores', JSON.stringify([0, 0, 0]));
+      }
+      document.getElementById('screen-rules').classList.remove('active');
+      document.getElementById('menu-container').style.display = 'block';
+      window.history.replaceState(null, '', '?menu=true');
+      loadTeamNames();
+    }
+  }
+
+  // Функция загрузки названий
+  function loadTeamNames() {
+    const names = JSON.parse(localStorage.getItem('mathGameTeamNames')) || ["Электрики", "Сварщики", "Логисты"];
+    document.getElementById('team1-name').value = names[0];
+    document.getElementById('team2-name').value = names[1];
+    document.getElementById('team3-name').value = names[2];
+    updateBlockSubtitles(names);
+  }
+
+  // Функция сохранения названий
+  function saveTeamNames() {
+    const n1 = document.getElementById('team1-name').value || "Команда 1";
+    const n2 = document.getElementById('team2-name').value || "Команда 2";
+    const n3 = document.getElementById('team3-name').value || "Команда 3";
+    
+    localStorage.setItem('mathGameTeamNames', JSON.stringify([n1, n2, n3]));
+    updateBlockSubtitles([n1, n2, n3]);
+    alert("Названия команд сохранены!");
+  }
+
+  // Обновление подписей в меню
+  function updateBlockSubtitles(names) {
+    document.getElementById('blocks-subtitle').innerHTML = `Выберите блок для запуска<br><small style="color:#888;">Играют: ${names[0]} • ${names[1]} • ${names[2]}</small>`;
+  }
+
+  function showFinalWinner() {
+    let scores = JSON.parse(localStorage.getItem('mathGameScores')) || [0, 0, 0];
+    let names = JSON.parse(localStorage.getItem('mathGameTeamNames')) || ["Команда 1", "Команда 2", "Команда 3"];
+    let max = Math.max(...scores);
+    let winners = [];
+    scores.forEach((s, i) => { if (s === max) winners.push(names[i]); });
+    
+    let text = winners.length === 3 ? "Ничья!" : "Побеждает команда " + winners.join(" и ");
+    if (max === 0) text = "Пока нет баллов";
+    
+    alert("ИТОГИ ИГРЫ:\n\n" + names[0] + ": " + scores[0] + "\n" + names[1] + ": " + scores[1] + "\n" + names[2] + ": " + scores[2] + "\n\n" + text);
+  }
+
+  function resetGame() {
+    if(confirm("Вы уверены, что хотите сбросить все очки и начать заново?")) {
+      localStorage.removeItem('mathGameScores');
+      localStorage.removeItem('mathGameStarted');
+      window.location.href = window.location.pathname; 
+    }
+  }
+</script>
+
+</body>
+</html>

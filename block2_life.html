@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Блок 2: Жизненные задачи</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="screen active" id="screen-start">
+    <h1>💼 ЖИЗНЕННЫЕ ЗАДАЧИ</h1>
+    <p class="subtitle">Математика вокруг нас: скидки, проценты, бытовые решения</p>
+    <div class="center" style="margin-top:30px;">
+      <button class="btn" onclick="startGame()">🚀 НАЧАТЬ БЛОК</button>
+      <a class="btn secondary" href="index.html">← В меню</a>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-game">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="score-board">
+      <div class="team"><div class="team-name">Команда 1</div><div class="team-score" id="score1">0</div></div>
+      <div class="team"><div class="team-name">Команда 2</div><div class="team-score" id="score2">0</div></div>
+      <div class="team"><div class="team-name">Команда 3</div><div class="team-score" id="score3">0</div></div>
+    </div>
+    <div class="timer" id="timer">60</div>
+    <div class="task-box" id="taskBox">
+      <div id="modeBadge"></div>
+      <div class="task-title" id="taskTitle">Задание</div>
+      <div class="task-text" id="taskText">Текст...</div>
+      <div id="visualArea"></div>
+      <div class="explain-box" id="explainBox"></div>
+    </div>
+    <div class="answers" id="answersArea"></div>
+    <div class="row mt-auto" style="margin-top:14px;">
+      <button class="btn secondary" id="nextBtn" style="display:none;" onclick="nextTask()">➡️ Далее</button>
+      <button class="btn" id="scoreBtn" onclick="showScoreAssign()">🏆 Присудить балл</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-score">
+    <h2>Кто ответил правильно?</h2>
+    <p class="center subtitle">Клавиши 1, 2, 3</p>
+    <div class="score-board">
+      <button class="btn answer" onclick="assignPoint(0)">Команда 1</button>
+      <button class="btn answer" onclick="assignPoint(1)">Команда 2</button>
+      <button class="btn answer" onclick="assignPoint(2)">Команда 3</button>
+    </div>
+    <div class="center" style="margin-top:16px;">
+      <button class="btn secondary" onclick="showScreen('screen-game')">↩️ Назад</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-final">
+    <h1>🏁 БЛОК ЗАВЕРШЁН!</h1>
+    <div class="winner" id="winnerText"></div>
+    <div class="score-board" id="finalScores"></div>
+    <div class="center mt-auto" style="margin-top:24px;">
+      <a class="btn" href="index.html">← В меню блоков</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== ПРАВЬТЕ ТОЛЬКО ЭТОТ МАССИВ =====
+window.TASKS = [
+  {
+    blockName: "💼 Жизненные задачи",
+    mode: "logic",
+    title: "Скидки в магазине",
+    text: "Что выгоднее: скидка 40% сразу или две скидки по 20% последовательно?",
+    answers: ["Скидка 40% выгоднее", "Две скидки по 20% выгоднее", "Одинаково"],
+    correct: 0,
+    explain: "Две скидки по 20% дают итог: 100 × 0.8 × 0.8 = 64 ₽, то есть скидка 36%. А 40% — это 60 ₽. 40% выгоднее на 4 процентных пункта."
+  },
+  {
+    blockName: "💼 Жизненные задачи",
+    mode: "logic",
+    title: "Кредит или рассрочка?",
+    text: "Товар 100 000 ₽. Рассрочка на 10 месяцев — по 10 000 ₽. Кредит — 12% годовых на год. Что выгоднее?",
+    answers: ["Рассрочка выгоднее", "Кредит выгоднее", "Одинаково"],
+    correct: 0,
+    explain: "Рассрочка = ровно 100 000 ₽. Кредит под 12% годовых = переплата ~12 000 ₽, итого ~112 000 ₽. Рассрочка выгоднее на 12 000 ₽."
+  },
+  {
+    blockName: "💼 Жизненные задачи",
+    mode: "logic",
+    title: "Плитка в комнате",
+    text: "Комната 4×5 м. Плитка 50×50 см. Сколько плиток нужно (без запаса)?",
+    answers: ["40", "60", "80", "100"],
+    correct: 2,
+    explain: "Площадь комнаты = 20 м². Площадь одной плитки = 0.5 × 0.5 = 0.25 м². 20 / 0.25 = 80 плиток. На практике добавляют 10% запаса на подрезку."
+  }
+];
+</script>
+<script src="game.js"></script>
+</body>
+</html>

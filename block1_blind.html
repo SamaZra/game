@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Блок 1: Обман зрения</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="screen active" id="screen-start">
+    <h1>👁️ ОБМАН ЗРЕНИЯ</h1>
+    <p class="subtitle">Глаза говорят одно — математика говорит другое</p>
+    <div class="center" style="margin-top:30px;">
+      <button class="btn" onclick="startGame()">🚀 НАЧАТЬ БЛОК</button>
+      <a class="btn secondary" href="index.html">← В меню</a>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-game">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="score-board">
+      <div class="team"><div class="team-name">Команда 1</div><div class="team-score" id="score1">0</div></div>
+      <div class="team"><div class="team-name">Команда 2</div><div class="team-score" id="score2">0</div></div>
+      <div class="team"><div class="team-name">Команда 3</div><div class="team-score" id="score3">0</div></div>
+    </div>
+    <div class="timer" id="timer">60</div>
+    <div class="task-box" id="taskBox">
+      <div id="modeBadge"></div>
+      <div class="task-title" id="taskTitle">Задание</div>
+      <div class="task-text" id="taskText">Текст...</div>
+      <div id="visualArea"></div>
+      <div class="explain-box" id="explainBox"></div>
+    </div>
+    <div class="answers" id="answersArea"></div>
+    <div class="row mt-auto" style="margin-top:14px;">
+      <button class="btn secondary" id="nextBtn" style="display:none;" onclick="nextTask()">➡️ Далее</button>
+      <button class="btn" id="scoreBtn" onclick="showScoreAssign()">🏆 Присудить балл</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-score">
+    <h2>Кто ответил правильно?</h2>
+    <p class="center subtitle">Клавиши 1, 2, 3</p>
+    <div class="score-board">
+      <button class="btn answer" onclick="assignPoint(0)">Команда 1</button>
+      <button class="btn answer" onclick="assignPoint(1)">Команда 2</button>
+      <button class="btn answer" onclick="assignPoint(2)">Команда 3</button>
+    </div>
+    <div class="center" style="margin-top:16px;">
+      <button class="btn secondary" onclick="showScreen('screen-game')">↩️ Назад</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-final">
+    <h1>🏁 БЛОК ЗАВЕРШЁН!</h1>
+    <div class="winner" id="winnerText"></div>
+    <div class="score-board" id="finalScores"></div>
+    <div class="center mt-auto" style="margin-top:24px;">
+      <a class="btn" href="index.html">← В меню блоков</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== ПРАВЬТЕ ТОЛЬКО ЭТОТ МАССИВ =====
+// ВАЖНО: в src="..." впишите ТОЧНЫЕ названия файлов, которые у вас на компьютере.
+// Например: src="image.png" или src="scale_1200.jpg"
+window.TASKS = [
+  {
+    blockName: "👁️ Обман зрения",
+    mode: "logic",
+    title: "Иллюзия Мюллера-Лайера",
+    text: "Прямые А и Б одинаковой длины или нет?",
+    visual: `<div style="text-align:center; padding:10px;">
+      <img src="прямые.png" alt="Прямые А и Б" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
+    </div>`,
+    answers: ["А длиннее", "Б длиннее", "Они равны"],
+    correct: 2,
+    explain: "Оба отрезка абсолютно равны. Мозг «удлиняет» отрезок со сходящимися стрелками и «укорачивает» с расходящимися. Это классическая иллюзия Мюллера-Лайера."
+  },
+  {
+    blockName: "👁️ Обман зрения",
+    mode: "logic",
+    title: "Сколько брусков?",
+    text: "Посмотрите на картинку. Сколько здесь деревянных брусков?",
+    visual: `<div style="text-align:center; padding:10px;">
+      <img src="палочки.webp" alt="Бруски" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
+    </div>`,
+    answers: ["3 бруска", "4 бруска", "Ни одного"],
+    correct: 2, // Правильный ответ — Ни одного
+    explain: "Правильный ответ — ни одного! Это плоский 2D-рисунок линий. Настоящих объемных брусков здесь нет — ваш мозг достраивает 3D-картинку, но она невозможна. Отличный пример того, как легко обмануть зрение."
+  },
+  {
+    blockName: "👁️ Обман зрения",
+    mode: "logic",
+    title: "Параллельные линии",
+    text: "Посмотрите на горизонтальные линии, разделяющие ряды кирпичей. Они прямые и параллельные?",
+    visual: `<div style="text-align:center; padding:10px;">
+      <img src="кривые линии.jpg" alt="Параллельные линии" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
+    </div>`,
+    answers: ["Да, они прямые и параллельные", "Нет, они изогнутые", "Только первая и последняя прямые"],
+    correct: 0,
+    explain: "Все горизонтальные линии строго прямые и параллельные. Это иллюзия «Кафе-стена». Чередование черно-белых кирпичей создаёт ощущение клина, и мозг ошибочно воспринимает прямые линии как наклонные."
+  },
+  {
+    blockName: "👁️ Обман зрения",
+    mode: "logic",
+    title: "Какой круг больше?",
+    text: "Какой центральный круг больше по размеру?",
+    visual: `<div style="text-align:center; padding:10px;">
+      <img src="круг в центре.jpg" alt="Круги" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
+    </div>`,
+    answers: ["Левый больше", "Правый больше", "Они одинаковые"],
+    correct: 2,
+    explain: "Оба центральных круга абсолютно одинакового размера. Это иллюзия Эббингауза: круг, окружённый большими объектами, кажется меньше, а окружённый маленькими — больше."
+  },
+  {
+    blockName: "👁️ Обман зрения",
+    mode: "logic",
+    title: "В какую сторону крутится шар?",
+    text: "Посмотрите на изображение. В какую сторону крутится шар?",
+    visual: `<div style="text-align:center; padding:10px;">
+      <img src="крутящийся шар.jpg" alt="Вращающийся шар" style="max-width:100%; max-height:320px; border-radius:12px; border:1px solid #d0dcf0;">
+    </div>`,
+    answers: ["По часовой стрелке", "Против часовой стрелки", "Картинка статична"],
+    correct: 2,
+    explain: "Это статичная картинка! Если вам кажется, что шар крутится — это оптическая иллюзия (эффект периферийного дрейфа). Мозг достраивает движение там, где его нет."
+  }
+];
+</script>
+<script src="game.js"></script>
+</body>
+</html>

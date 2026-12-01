@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Блок 4: Экстрасенс-режим</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="screen active" id="screen-start">
+    <h1>🔮 ЭКСТРАСЕНС-РЕЖИМ</h1>
+    <p class="subtitle">10 секунд! Только интуиция. Не считайте — чувствуйте!</p>
+    <div class="center" style="margin-top:30px;">
+      <button class="btn secondary" onclick="startGame()">🚀 НАЧАТЬ БЛОК</button>
+      <a class="btn secondary" href="index.html?menu=true">← В меню</a>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-game">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="score-board">
+      <div class="team"><div class="team-name">Команда 1</div><div class="team-score" id="score1">0</div></div>
+      <div class="team"><div class="team-name">Команда 2</div><div class="team-score" id="score2">0</div></div>
+      <div class="team"><div class="team-name">Команда 3</div><div class="team-score" id="score3">0</div></div>
+    </div>
+    <div class="timer" id="timer">10</div>
+    <div class="task-box" id="taskBox">
+      <div id="modeBadge"></div>
+      <div class="task-title" id="taskTitle">Задание</div>
+      <div class="task-text" id="taskText">Текст...</div>
+      <div id="visualArea"></div>
+      <div class="explain-box" id="explainBox"></div>
+    </div>
+    <div class="answers" id="answersArea"></div>
+    <div class="row mt-auto" style="margin-top:14px;">
+      <button class="btn secondary" id="nextBtn" style="display:none;" onclick="nextTask()">➡️ Далее</button>
+      <button class="btn" id="scoreBtn" onclick="showScoreAssign()">🏆 Присудить балл</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-score">
+    <h2>Кто ответил правильно?</h2>
+    <p class="center subtitle">Клавиши 1, 2, 3</p>
+    <div class="score-board">
+      <button class="btn answer" onclick="assignPoint(0)">Команда 1</button>
+      <button class="btn answer" onclick="assignPoint(1)">Команда 2</button>
+      <button class="btn answer" onclick="assignPoint(2)">Команда 3</button>
+    </div>
+    <div class="center" style="margin-top:16px;">
+      <button class="btn secondary" onclick="showScreen('screen-game')">↩️ Назад</button>
+    </div>
+  </div>
+</div>
+
+<script>
+window.TASKS = [
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Проценты",
+    text: "Сколько будет 15% от 200?",
+    answers: ["15", "20", "30", "45"],
+    correct: 2,
+    explain: "200 × 0.15 = 30. Интуиция часто подсказывает 20 или 15 — но правильный ответ 30."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Степени",
+    text: "Чему равно 2⁵ + 3²?",
+    answers: ["41", "35", "25", "13"],
+    correct: 0,
+    explain: "2⁵ = 32, 3² = 9. Сумма: 32 + 9 = 41."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Дроби",
+    text: "Чему равно 1/4 + 1/2?",
+    answers: ["2/6", "3/4", "1/6", "2/4"],
+    correct: 1,
+    explain: "Приводим к общему знаменателю: 1/4 + 2/4 = 3/4."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Ряд Фибоначчи",
+    text: "1, 1, 2, 3, 5, 8, ... Что дальше?",
+    answers: ["11", "12", "13", "15"],
+    correct: 2,
+    explain: "Каждое следующее = сумма двух предыдущих. 5 + 8 = 13."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Умножение",
+    text: "Сколько будет 7 × 8?",
+    answers: ["54", "56", "58", "64"],
+    correct: 1,
+    explain: "7 × 8 = 56. Классика таблицы умножения."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Площадь круга",
+    text: "Радиус = 3. Чему примерно равна площадь?",
+    answers: ["9", "18", "28", "36"],
+    correct: 2,
+    explain: "S = πr² ≈ 3.14 × 9 ≈ 28.27. Интуиция часто путает с длиной окружности."
+  },
+  // --- НОВЫЕ ЗАДАНИЯ ---
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Логика",
+    text: "На столе лежат 2 яблока и 3 груши. Сколько всего фруктов?",
+    answers: ["2", "3", "5", "6"],
+    correct: 2,
+    explain: "2 + 3 = 5. Даже в стрессе мозг должен сложить это без ошибок."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Проценты (наоборот)",
+    text: "Если товар подорожал на 50%, то во сколько раз?"
+    answers: ["В 0.5 раза", "В 1.5 раза", "В 2 раза", "В 5 раз"],
+    correct: 1,
+    explain: "Подорожание на 50% означает, что к 100% добавили ещё 50%. Итого — в 1.5 раза."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Среднее арифметическое",
+    text: "Среднее чисел 2, 4 и 9?",
+    answers: ["4", "5", "6", "7"],
+    correct: 1,
+    explain: "(2 + 4 + 9) / 3 = 15 / 3 = 5."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Быстрый счёт",
+    text: "Сколько будет 25% от 80?",
+    answers: ["15", "20", "25", "40"],
+    correct: 1,
+    explain: "25% — это четверть. 80 / 4 = 20."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Геометрия",
+    text: "У квадрата отрезали один угол. Сколько углов осталось?",
+    answers: ["3", "4", "5", "6"],
+    correct: 2,
+    explain: "Было 4 угла. Один отрезали, но вместо него появилось два новых. Стало 5 углов. Классическая ловушка на внимательность."
+  },
+  {
+    blockName: "🔮 Экстрасенс-режим",
+    mode: "psychic",
+    title: "Логика",
+    text: "Сколько месяцев в году имеют 28 дней?",
+    answers: ["1 месяц", "2 месяца", "6 месяцев", "Все 12 месяцев"],
+    correct: 3,
+    explain: "В каждом месяце есть 28-е число. Так что 28 дней есть в каждом из 12 месяцев. Вопрос на внимательность."
+  }
+];
+</script>
+<script src="game.js"></script>
+</body>
+</html>
